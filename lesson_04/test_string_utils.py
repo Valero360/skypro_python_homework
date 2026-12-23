@@ -8,13 +8,16 @@ class TestCapitalize:
     def test_capitalize_lowercase(self):
         assert StringUtils().capitalize("skypro") == "Skypro"
 
+    def test_capitalize_first_letter_only(self):
+        assert StringUtils().capitalize("hello world") == "Hello world"
+
+    # Негативные/граничные
     def test_capitalize_already_capitalized(self):
         assert StringUtils().capitalize("Skypro") == "Skypro"
 
     def test_capitalize_numbers(self):
         assert StringUtils().capitalize("123") == "123"
 
-    # Негативные
     def test_capitalize_empty_string(self):
         assert StringUtils().capitalize("") == ""
 
@@ -29,10 +32,13 @@ class TestTrim:
     def test_trim_leading_spaces(self):
         assert StringUtils().trim("   skypro") == "skypro"
 
+    def test_trim_multiple_spaces(self):
+        assert StringUtils().trim("     hello") == "hello"
+
+    # Негативные/граничные
     def test_trim_no_spaces(self):
         assert StringUtils().trim("skypro") == "skypro"
 
-    # Негативные
     def test_trim_empty_string(self):
         assert StringUtils().trim("") == ""
 
@@ -50,10 +56,13 @@ class TestContains:
     def test_contains_symbol_present(self):
         assert StringUtils().contains("SkyPro", "S") is True
 
+    def test_contains_substring(self):
+        assert StringUtils().contains("SkyPro", "Pro") is True
+
+    # Негативные/граничные
     def test_contains_symbol_absent(self):
         assert StringUtils().contains("SkyPro", "U") is False
 
-    # Негативные
     def test_contains_empty_string(self):
         assert StringUtils().contains("", "S") is False
 
@@ -71,10 +80,10 @@ class TestDeleteSymbol:
     def test_delete_substring(self):
         assert StringUtils().delete_symbol("SkyPro", "Pro") == "Sky"
 
+    # Негативные/граничные
     def test_delete_symbol_absent(self):
         assert StringUtils().delete_symbol("SkyPro", "X") == "SkyPro"
 
-    # Негативные
     def test_delete_from_empty_string(self):
         assert StringUtils().delete_symbol("", "k") == ""
 
